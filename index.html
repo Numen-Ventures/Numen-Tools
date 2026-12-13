@@ -1,1 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NUMEN Tools offers free business, finance and productivity calculators.">
+<meta name="theme-color" content="#101d35">
+<title>NUMEN Tools — Smart Tools</title>
+<style>
+:root{
+--navy:#101d35;--blue:#3478d4;--blue-dark:#245eae;
+--ink:#17243b;--muted:#66758c;--line:#e4eaf2;
+--bg:#f5f7fb;--soft:#edf4ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,system-ui,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:#101d35;color:white}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:2px;font-size:23px}
+.brand span{color:#70aaff}
+.nav-links{display:flex;gap:24px;color:#d5dfef;font-size:14px}
+.icon-btn{border:1px solid #40516c;background:#20324e;color:white;border-radius:11px;padding:9px 12px}
+.hero{background:radial-gradient(circle at 85% 20%,rgba(75,137,220,.28),transparent 30%),linear-gradient(125deg,#101d35,#1c3b65);color:white;padding:66px 22px 58px}
+.hero-inner{max-width:1180px;margin:auto}
+.eyebrow{display:inline-block;padding:6px 11px;border:1px solid #ffffff44;border-radius:99px;color:#d8e6fa;font-size:12px;font-weight:650}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;max-width:720px;margin:20px 0 14px}
+.hero p{max-width:620px;color:#d1dced;font-size:17px}
+.search-wrap{margin-top:28px;max-width:610px;position:relative}
+.search-wrap input{width:100%;border:0;border-radius:13px;background:white;color:var(--ink);padding:16px}
+.hero-note{font-size:12px;color:#b9c9df;margin-top:10px}
+main{max-width:1180px;margin:auto;padding:38px 22px 64px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+.section-head h2{font-size:23px;margin:0}
+.section-head p{font-size:13px;color:var(--muted);margin:5px 0}
+.count{font-size:12px;color:var(--muted)}
+.category-row{display:flex;gap:9px;overflow-x:auto;padding:2px 0 22px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:white;color:#53627a;border-radius:99px;padding:9px 15px;font-size:13px;font-weight:650}
+.chip.active,.chip:hover{background:var(--navy);border-color:var(--navy);color:white}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool-card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 3px 12px #101d3508;transition:.2s}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px #101d3512}
+.tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.tool-icon{width:43px;height:43px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:21px}
+.tool-tag{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#55739c;font-weight:750}
+.tool-card h3{font-size:17px;margin:0 0 5px}
+.tool-card p{font-size:13px;color:var(--muted);margin:0 0 15px;min-height:39px}
+.open-tool{border:0;background:transparent;color:var(--blue-dark);padding:0;font-size:13px;font-weight:750}
+.no-results{display:none;padding:28px;text-align:center;background:white;border:1px dashed #cbd5e1;border-radius:15px;color:var(--muted)}
+.info-strip{margin-top:34px;background:#eaf1fb;border:1px solid #dce7f5;border-radius:17px;padding:22px;display:flex;justify-content:space-between;gap:20px}
+.info-strip p{margin:4px 0;color:#5c6d85;font-size:13px}
+footer{background:var(--navy);color:#d5dfef;padding:30px 22px}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:12px;color:#aebdd2}
+.footer-links{display:flex;gap:18px;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;z-index:40;background:#081222aa;display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,620px);max-height:90vh;overflow:auto;background:white;border-radius:22px;box-shadow:0 25px 80px #0005}
+.modal-head{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);padding:19px 22px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.modal-head h2{font-size:20px;margin:0}
+.close-btn{width:35px;height:35px;border:0;border-radius:10px;background:#f0f3f8;color:#42516a;font-size:20px}
+.modal-body{padding:21px 22px 24px}
+.modal-description{color:var(--muted);font-size:13px;margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:750;color:#40516a;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #d8e0eb;border-radius:10px;padding:12px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6b9de0;box-shadow:0 0 0 3px #3478d420}
+.primary-btn{border:0;background:var(--blue);color:white;border-radius:10px;padding:12px 17px;font-weight:750;width:100%;margin-top:17px}
+.result-box{display:none;margin-top:17px;padding:16px;border-radius:13px;background:#eff6ff;border:1px solid #d8e8ff}
+.result-box.show{display:block}
+.result-label{font-size:11px;text-transform:uppercase;color:#5c7190;font-weight:800}
+.result-main{font-size:25px;font-weight:850;color:#173d70;margin:3px 0 8px;overflow-wrap:anywhere}
+.result-details{font-size:13px;color:#526780;display:grid;gap:5px}
+.result-actions{display:flex;gap:9px;margin-top:13px}
+.secondary-btn{border:1px solid #cbd9eb;background:white;color:#234d80;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:750}
+.error{font-size:13px;color:#b42318;margin-top:10px;display:none}
+.error.show{display:block}
+.tool-help{font-size:12px;color:#718096;margin-top:14px}
+@media(max-width:850px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+.nav{padding:12px 16px}.nav-links{display:none}
+.hero{padding:49px 18px 42px}.hero p{font-size:15px}
+main{padding:29px 16px 48px}.tool-grid{grid-template-columns:1fr;gap:12px}
+.tool-card{padding:17px}.tool-card p{min-height:0}
+.modal-backdrop{padding:0}.modal{border-radius:21px 21px 0 0;max-height:92vh}
+.modal-head,.modal-body{padding:17px}
+}
+@media(max-width:370px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<nav class="nav">
+<a class="brand" href="#">NUMEN<span>.</span></a>
+<div class="nav-links"><a href="#tools">All tools</a><a href="#about">About</a></div>
+<button class="icon-btn" id="topSearch">⌕ Search</button>
+</nav>
+</header>
 
+<section class="hero">
+<div class="hero-inner">
+<span class="eyebrow">✦ FREE ONLINE TOOLS</span>
+<h1>Make everyday work<br>feel effortless.</h1>
+<p>Practical calculators and productivity tools for business, finance and daily tasks — simple, fast and free.</p>
+<div class="search-wrap">
+<input id="search" type="search" placeholder="Search calculators and tools..." autocomplete="off">
+</div>
+<div class="hero-note">No sign-up required · Works on your phone · Free to use</div>
+</div>
+</section>
+
+<main id="tools">
+<div class="section-head">
+<div><h2>Explore our tools</h2><p>Choose a tool to get started.</p></div>
+<span class="count" id="toolCount">10 tools</span>
+</div>
+<div class="category-row">
+<button class="chip active" data-filter="all">All tools</button>
+<button class="chip" data-filter="business">Business</button>
+<button class="chip" data-filter="finance">Finance</button>
+<button class="chip" data-filter="date">Date & time</button>
+<button class="chip" data-filter="productivity">Productivity</button>
+</div>
+
+<div class="tool-grid">
+<article class="tool-card" data-category="business finance" data-name="GST Calculator tax CGST SGST">
+<div class="tool-top"><div class="tool-icon">▤</div><span class="tool-tag">Business</span></div>
+<h3>GST Calculator</h3><p>Calculate GST, tax amount and final price.</p>
+<button class="open-tool" data-tool="gst">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="business finance" data-name="Profit Margin Calculator profit loss markup">
+<div class="tool-top"><div class="tool-icon">↗</div><span class="tool-tag">Business</span></div>
+<h3>Profit & Margin Calculator</h3><p>Understand profit, loss, margin and markup.</p>
+<button class="open-tool" data-tool="profit">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="business finance" data-name="Discount Calculator">
+<div class="tool-top"><div class="tool-icon">%</div><span class="tool-tag">Business</span></div>
+<h3>Discount Calculator</h3><p>Find savings and discounted price.</p>
+<button class="open-tool" data-tool="discount">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="finance" data-name="Percentage Calculator">
+<div class="tool-top"><div class="tool-icon">％</div><span class="tool-tag">Finance</span></div>
+<h3>Percentage Calculator</h3><p>Find what percentage one number is of another.</p>
+<button class="open-tool" data-tool="percentage">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="finance" data-name="Simple Interest Calculator">
+<div class="tool-top"><div class="tool-icon">₹</div><span class="tool-tag">Finance</span></div>
+<h3>Simple Interest Calculator</h3><p>Calculate simple interest and total amount.</p>
+<button class="open-tool" data-tool="interest">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="date" data-name="Age Calculator date of birth">
+<div class="tool-top"><div class="tool-icon">◷</div><span class="tool-tag">Date & time</span></div>
+<h3>Age Calculator</h3><p>Calculate age from your date of birth.</p>
+<button class="open-tool" data-tool="age">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="date" data-name="Date Difference Calculator">
+<div class="tool-top"><div class="tool-icon">▦</div><span class="tool-tag">Date & time</span></div>
+<h3>Date Difference</h3><p>Count days between two dates.</p>
+<button class="open-tool" data-tool="date">Open calculator →</button>
+</article>
+<article class="tool-card" data-category="business productivity" data-name="Unit Converter length meters kilometers centimeters feet">
+<div class="tool-top"><div class="tool-icon">⇄</div><span class="tool-tag">Everyday</span></div>
+<h3>Unit Converter</h3><p>Convert common length measurements.</p>
+<button class="open-tool" data-tool="unit">Open converter →</button>
+</article>
+<article class="tool-card" data-category="productivity" data-name="Word Counter characters text">
+<div class="tool-top"><div class="tool-icon">¶</div><span class="tool-tag">Productivity</span></div>
+<h3>Word Counter</h3><p>Count words and characters.</p>
+<button class="open-tool" data-tool="words">Open tool →</button>
+</article>
+<article class="tool-card" data-category="productivity" data-name="Text Case Converter uppercase lowercase title case">
+<div class="tool-top"><div class="tool-icon">Aa</div><span class="tool-tag">Productivity</span></div>
+<h3>Text Case Converter</h3><p>Convert text to uppercase, lowercase or title case.</p>
+<button class="open-tool" data-tool="case">Open tool →</button>
+</article>
+</div>
+<div class="no-results" id="noResults">No tools found. Try another search.</div>
+<section class="info-strip" id="about">
+<div><strong>Useful tools. Clear answers.</strong><p>NUMEN Tools makes everyday calculations simpler, whether you're working, studying or planning.</p></div>
+<div>✦</div>
+</section>
+</main>
+
+<footer>
+<div class="footer-inner">
+<div><a class="brand" href="#">NUMEN<span>.</span></a><p>Simple tools for smarter everyday work.</p><p>© <span id="year"></span> Numen-Ventures.</p></div>
+<div class="footer-links"><a href="#tools">Explore tools</a><a href="#about">About</a></div>
+</div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<section class="modal">
+<div class="modal-head"><h2 id="modalTitle">Calculator</h2><button class="close-btn" id="closeModal">×</button></div>
+<div class="modal-body">
+<p class="modal-description" id="modalDescription"></p>
+<div id="formArea"></div>
+<div class="error" id="formError" role="alert"></div>
+<div class="result-box" id="resultBox" aria-live="polite">
+<div class="result-label" id="resultLabel">Your result</div>
+<div class="result-main" id="resultMain"></div>
+<div class="result-details" id="resultDetails"></div>
+<div class="result-actions"><button class="secondary-btn" id="copyResult">Copy result</button><button class="secondary-btn" id="resetTool">Reset</button></div>
+</div>
+<div class="tool-help">Results are calculated in your browser. Check important financial figures before making business decisions.</div>
+</div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const toolInfo={
+gst:{title:"GST Calculator",desc:"Calculate GST added to or included in a price.",fields:[
+{id:"amount",label:"Amount (₹)",type:"number",placeholder:"e.g. 1000",full:true},
+{id:"rate",label:"GST rate",type:"select",options:[["5","5%"],["12","12%"],["18","18%"],["28","28%"]]},
+{id:"mode",label:"Calculation",type:"select",options:[["add","Add GST"],["remove","Remove GST (inclusive price)"]]}
+],run:v=>{const a=positive(v.amount),r=Number(v.rate);let base,tax,total;if(v.mode==="add"){base=a;tax=a*r/100;total=a+tax}else{total=a;base=a/(1+r/100);tax=total-base}return{main:money(total),details:[["Base amount",money(base)],["GST amount",money(tax)],["CGST (if applicable)",money(tax/2)],["SGST (if applicable)",money(tax/2)],["GST rate",r+"%"]]};}},
+profit:{title:"Profit & Margin Calculator",desc:"Calculate profit, loss, margin and markup.",fields:[
+{id:"cost",label:"Cost price (₹)",type:"number",placeholder:"e.g. 650"},
+{id:"selling",label:"Selling price (₹)",type:"number",placeholder:"e.g. 900"}
+],run:v=>{const c=positive(v.cost),s=positive(v.selling),p=s-c;if(c===0||s===0)throw Error("Cost and selling prices must be greater than zero.");return{main:(p>=0?"Profit ":"Loss ")+money(Math.abs(p)),details:[["Profit margin",((p/s)*100).toFixed(2)+"%"],["Markup on cost",((p/c)*100).toFixed(2)+"%"],["Cost price",money(c)],["Selling price",money(s)]]};}},
+discount:{title:"Discount Calculator",desc:"Calculate savings and final discounted price.",fields:[
+{id:"price",label:"Original price (₹)",type:"number",placeholder:"e.g. 1500"},
+{id:"discount",label:"Discount (%)",type:"number",placeholder:"e.g. 20"}
+],run:v=>{const p=positive(v.price),d=bounded(v.discount,0,100,"Discount"),save=p*d/100;return{main:money(p-save),details:[["You save",money(save)],["Original price",money(p)],["Discount",d+"%"]]};}},
+percentage:{title:"Percentage Calculator",desc:"Find what percentage a value represents of a total.",fields:[
+{id:"value",label:"Value",type:"number",placeholder:"e.g. 25"},
+{id:"total",label:"Total",type:"number",placeholder:"e.g. 200"}
+],run:v=>{const n=positive(v.value),t=positive(v.total);if(t===0)throw Error("Total must be greater than zero.");return{main:((n/t)*100).toFixed(2)+"%",details:[["Value",fmt(n)],["Total",fmt(t)]]};}},
+interest:{title:"Simple Interest Calculator",desc:"Calculate simple interest and total amount.",fields:[
+{id:"principal",label:"Principal amount (₹)",type:"number",placeholder:"e.g. 10000"},
+{id:"rate",label:"Annual interest rate (%)",type:"number",placeholder:"e.g. 7.5"},
+{id:"years",label:"Time (years)",type:"number",placeholder:"e.g. 2"}
+],run:v=>{const p=positive(v.principal),r=positive(v.rate),t=positive(v.years),i=p*r*t/100;return{main:money(p+i),details:[["Simple interest",money(i)],["Principal",money(p)],["Rate",r+"% per year"],["Time",t+" years"]]};}},
+age:{title:"Age Calculator",desc:"Calculate your age from your date of birth.",fields:[
+{id:"dob",label:"Date of birth",type:"date",full:true}
+],run:v=>{if(!v.dob)throw Error("Please select your birth date.");const dob=new Date(v.dob+"T00:00:00"),now=new Date();if(dob>now)throw Error("Birth date cannot be in the future.");let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}return{main:y+" years",details:[["Months",m],["Days",d],["Date of birth",dob.toLocaleDateString()]]};}},
+date:{title:"Date Difference",desc:"Find the number of calendar days between two dates.",fields:[
+{id:"start",label:"Start date",type:"date"},
+{id:"end",label:"End date",type:"date"}
+],run:v=>{if(!v.start||!v.end)throw Error("Please select both dates.");const a=Date.parse(v.start+"T00:00:00Z"),b=Date.parse(v.end+"T00:00:00Z"),days=Math.round(Math.abs(b-a)/86400000);return{main:days+" days",details:[["Start date",v.start],["End date",v.end]]};}},
+unit:{title:"Length Unit Converter",desc:"Convert between metres, kilometres, centimetres and feet.",fields:[
+{id:"value",label:"Value",type:"number",placeholder:"e.g. 5"},
+{id:"from",label:"From",type:"select",options:[["m","Metres"],["km","Kilometres"],["cm","Centimetres"],["ft","Feet"]]},
+{id:"to",label:"To",type:"select",options:[["km","Kilometres"],["m","Metres"],["cm","Centimetres"],["ft","Feet"]]}
+],run:v=>{const n=finite(v.value),f={m:1,km:1000,cm:.01,ft:.3048},result=n*f[v.from]/f[v.to];return{main:fmt(result)+" "+v.to,details:[["Input",fmt(n)+" "+v.from],["Converted value",fmt(result)+" "+v.to]]};}},
+words:{title:"Word Counter",desc:"Count words and characters in your text.",fields:[
+{id:"text",label:"Your text",type:"textarea",placeholder:"Type or paste your text here...",full:true}
+],run:v=>{const t=v.text||"",words=t.trim()?t.trim().split(/\s+/u).length:0;return{main:words+" words",details:[["Characters",t.length],["Characters without spaces",t.replace(/\s/gu,"").length],["Lines",t?t.split(/\r\n|\r|\n/).length:0]]};}},
+case:{title:"Text Case Converter",desc:"Convert text into uppercase, lowercase or title case.",fields:[
+{id:"text",label:"Your text",type:"textarea",placeholder:"Type or paste your text here...",full:true},
+{id:"style",label:"Convert to",type:"select",options:[["upper","UPPERCASE"],["lower","lowercase"],["title","Title Case"]],full:true}
+],run:v=>{let out=v.text||"";if(v.style==="upper")out=out.toUpperCase();if(v.style==="lower")out=out.toLowerCase();if(v.style==="title")out=out.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());return{main:"Text converted",details:[["Converted text",out||"(No text entered)"]],copy:out};}}
+};
+
+let activeTool=null,lastResult="";
+function money(n){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n)}
+function fmt(n){return new Intl.NumberFormat("en-IN",{maximumFractionDigits:6}).format(n)}
+function finite(x){if(x===""||x===undefined)throw Error("Please complete all required fields.");const n=Number(x);if(!Number.isFinite(n))throw Error("Please enter a valid number.");return n}
+function positive(x){const n=finite(x);if(n<0)throw Error("Enter a value of zero or more.");return n}
+function bounded(x,min,max,label){const n=positive(x);if(n<min||n>max)throw Error(label+" must be between "+min+" and "+max+".");return n}
+
+function buildForm(tool){
+$("formArea").innerHTML='<div class="form-grid">'+tool.fields.map(f=>{
+const label='<label for="f_'+f.id+'">'+f.label+'</label>';let input="";
+if(f.type==="select")input='<select id="f_'+f.id+'">'+f.options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("")+'</select>';
+else if(f.type==="textarea")input='<textarea id="f_'+f.id+'" rows="5" placeholder="'+(f.placeholder||"")+'"></textarea>';
+else input='<input id="f_'+f.id+'" type="'+f.type+'" placeholder="'+(f.placeholder||"")+'">';
+return '<div class="field '+(f.full?"full":"")+'">'+label+input+'</div>';
+}).join("")+'</div>';
+}
+function openTool(id){
+activeTool=id;const t=toolInfo[id];
+$("modalTitle").textContent=t.title;$("modalDescription").textContent=t.desc;
+$("formError").classList.remove("show");$("resultBox").classList.remove("show");
+buildForm(t);$("modalBackdrop").classList.add("show");document.body.style.overflow="hidden";
+}
+function closeTool(){$("modalBackdrop").classList.remove("show");document.body.style.overflow=""}
+document.querySelectorAll(".open-tool").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
+$("closeModal").addEventListener("click",closeTool);
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeTool()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTool()});
+$("formArea").addEventListener("input",()=>{$("resultBox").classList.remove("show");$("formError").classList.remove("show")});
+
+function calculate(){
+const t=toolInfo[activeTool],v={};t.fields.forEach(f=>v[f.id]=$("f_"+f.id).value);
+try{
+const r=t.run(v);
+lastResult=r.copy!==undefined?r.copy:[r.main,...r.details.map(d=>d[0]+": "+d[1])].join("\n");
+$("resultMain").textContent=r.main;
+$("resultDetails").innerHTML=r.details.map(d=>'<div><strong>'+escapeHtml(d[0])+':</strong> '+escapeHtml(String(d[1]))+'</div>').join("");
+$("resultBox").classList.add("show");$("formError").classList.remove("show");
+}catch(err){$("formError").textContent=err.message||"Please check your entries.";$("formError").classList.add("show");$("resultBox").classList.remove("show")}
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+const calcButton=document.createElement("button");
+calcButton.className="primary-btn";calcButton.type="button";
+calcButton.textContent="Calculate";calcButton.addEventListener("click",calculate);
+$("formArea").after(calcButton);
+
+$("copyResult").addEventListener("click",async()=>{
+try{await navigator.clipboard.writeText(lastResult);$("copyResult").textContent="Copied!"}
+catch(e){$("copyResult").textContent="Copy unavailable"}
+setTimeout(()=>$("copyResult").textContent="Copy result",1500);
+});
+$("resetTool").addEventListener("click",()=>{
+buildForm(toolInfo[activeTool]);$("resultBox").classList.remove("show");$("formError").classList.remove("show");
+});
+
+let currentFilter="all";
+function filterTools(){
+const q=$("search").value.toLowerCase().trim();let shown=0;
+document.querySelectorAll(".tool-card").forEach(card=>{
+const cats=card.dataset.category.split(" ");
+const matchCategory=currentFilter==="all"||cats.includes(currentFilter);
+const matchSearch=!q||card.innerText.toLowerCase().includes(q)||card.dataset.name.toLowerCase().includes(q);
+const visible=matchCategory&&matchSearch;card.style.display=visible?"":"none";if(visible)shown++;
+});
+$("toolCount").textContent=shown+" "+(shown===1?"tool":"tools");
+$("noResults").style.display=shown?"none":"block";
+}
+$("search").addEventListener("input",filterTools);
+$("topSearch").addEventListener("click",()=>{$("search").focus();window.scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");currentFilter=b.dataset.filter;filterTools();
+}));
+$("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
